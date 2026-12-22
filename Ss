@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metro Roleplay Launcher</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 18px;
+ background:linear-gradient(145deg,#070a11,#172235);
+ color:white;font-family:Arial;text-align:center;
+}
+.logo{
+ width:105px;height:105px;margin:25px auto;
+ border:3px solid #d9ad52;border-radius:50%;
+ display:grid;place-items:center;
+ font-size:35px;font-weight:bold;color:#e8c477;
+ box-shadow:0 0 25px #d9ad5266;
+}
+h1{font-size:23px;letter-spacing:2px}
+.sub{color:#9aa8bb;font-size:12px}
+.panel{
+ background:#ffffff0c;padding:18px;
+ border:1px solid #ffffff20;border-radius:18px;
+ margin-top:25px;text-align:left;
+}
+label{color:#e2bd70;font-size:12px}
+input{
+ width:100%;padding:13px;margin:8px 0 17px;
+ border:1px solid #344155;border-radius:9px;
+ background:#0b1422;color:white;
+}
+button{cursor:pointer}
+.play{
+ width:125px;height:125px;border-radius:50%;
+ border:4px solid #f1d18b;
+ background:linear-gradient(145deg,#f1d18b,#a87825);
+ color:#111;font-size:25px;font-weight:bold;
+ margin:30px auto 15px;
+ box-shadow:0 0 30px #d9ad5277;
+}
+.small{
+ width:100%;padding:13px;border:0;
+ border-radius:10px;background:#b58b40;
+ color:#111;font-weight:bold;margin:6px 0;
+}
+.admin{display:none}
+.status{font-size:12px;color:#7ce2a0}
+</style>
+</head>
+<body>
+
+<div class="logo" id="logo">MR</div>
+<h1 id="server">METRO ROLEPLAY</h1>
+<p class="sub">CHAPTER 1 • SAN ANDREAS</p>
+
+<div class="panel">
+<label>SERVER IP</label>
+<input id="ip" placeholder="Server IP">
+<label>PORT</label>
+<input id="port" value="7777">
+<label>PLAYER NAME</label>
+<input id="nickname" placeholder="Your name">
+</div>
+
+<button class="play" onclick="play()">PLAY</button>
+<p class="status" id="status">● READY</p>
+
+<div class="panel">
+<button class="small" onclick="login()">👑 ADMIN LOGIN</button>
+
+<div class="admin" id="admin">
+<h3>ADMIN PANEL</h3>
+<label>SERVER NAME</label>
+<input id="newname" placeholder="New server name">
+<label>LOGO TEXT</label>
+<input id="newlogo" placeholder="New logo text">
+<button class="small" onclick="save()">SAVE SETTINGS</button>
+</div>
+</div>
+
+<script>
+function play(){
+ let ip=document.getElementById("ip").value;
+ let port=document.getElementById("port").value;
+ let nick=document.getElementById("nickname").value;
+ if(!ip || !nick){
+  alert("Enter IP and Player Name");
+  return;
+ }
+ document.getElementById("status").innerText=
+ "READY: "+ip+":"+port+" | "+nick;
+ alert("Launcher interface ready. Game connection needs a compatible SA-MP client.");
+}
+
+function login(){
+ let code=prompt("Enter Admin Code:");
+ if(code==="METRO2026"){
+  document.getElementById("admin").style.display="block";
+ }else{
+  alert("Access Denied");
+ }
+}
+
+function save(){
+ let name=document.getElementById("newname").value;
+ let logo=document.getElementById("newlogo").value;
+ if(name) document.getElementById("server").innerText=name;
+ if(logo) document.getElementById("logo").innerText=logo;
+ alert("Settings updated!");
+}
+</script>
+</body>
+</html>
